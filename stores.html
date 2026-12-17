@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stores & Care — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap">
+<p class="kick">Stores, care & returns</p><h1 style="font-size:52px">Visit the lab</h1>
+<div class="filters"><input id="city" placeholder="Search city…" style="flex:1"><select id="svc"><option value="">Any service</option><option>Gait analysis</option><option>Custom insoles</option><option>Repairs</option></select></div>
+<div class="grid3" id="stores"></div>
+<h2>Book a free gait analysis</h2><div class="grid2">
+<form class="card" id="bookform"><div class="pad">
+<label>Store</label><select name="store" id="bookstore"></select>
+<label>Date</label><input name="date" type="date" required>
+<label>Time</label><select name="time"><option>10:00</option><option>12:30</option><option>15:00</option><option>17:30</option></select>
+<label>Your name</label><input name="name" required placeholder="Full name">
+<p><button class="btn volt">Book my slot</button></p><div id="bookout"></div></div></form>
+<div><img src="images/2402776.jpg" alt="Runner celebrating" style="border-radius:20px;height:100%;min-height:320px;width:100%;object-fit:cover"></div></div>
+<h2>Shoe care & repairs</h2><div class="grid3">
+<div class="card"><div class="pad"><h3>Clean & refresh — $19</h3><p class="mut">Deep clean, deodorise and lace replacement. 48-hour turnaround in store.</p><button class="btn ghost" onclick="care('Clean & refresh')">Book care</button></div></div>
+<div class="card"><div class="pad"><h3>Resole — $49</h3><p class="mut">Fresh outsole rubber for court and lifestyle favourites. Extends life by a season.</p><button class="btn ghost" onclick="care('Resole')">Book care</button></div></div>
+<div class="card"><div class="pad"><h3>Stitch & patch — $29</h3><p class="mut">Upper repairs by our in-house cobblers, colour-matched thread.</p><button class="btn ghost" onclick="care('Stitch & patch')">Book care</button></div></div></div>
+<h2>Returns, exchanges & trial runs</h2>
+<p class="mut">Every pair comes with a 60-day trial: run, train and play in them. If they are not right, start a return from your dashboard — we email a prepaid label and refund within 5 business days of arrival. Size exchanges ship immediately, before your return reaches us. Returned trial pairs are cleaned and donated to youth athletics programmes.</p>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const stores=[{n:'StrideLab Portland Flagship',c:'Portland',a:'418 Meridian Ave',s:['Gait analysis','Custom insoles','Repairs'],h:'Mon–Sat 9–9, Sun 10–6'},
+ {n:'StrideLab Austin',c:'Austin',a:'92 Congress St',s:['Gait analysis','Repairs'],h:'Mon–Sat 10–9, Sun 11–6'},
+ {n:'StrideLab Chicago',c:'Chicago',a:'15 State St',s:['Gait analysis','Custom insoles'],h:'Mon–Sat 9–8, Sun 10–5'},
+ {n:'StrideLab Denver',c:'Denver',a:'730 Blake St',s:['Repairs','Custom insoles'],h:'Mon–Sat 10–8, Sun 11–5'},
+ {n:'StrideLab Seattle',c:'Seattle',a:'210 Pine St',s:['Gait analysis','Repairs'],h:'Mon–Sat 9–9, Sun 10–6'},
+ {n:'StrideLab Miami',c:'Miami',a:'55 Ocean Dr',s:['Gait analysis'],h:'Daily 10–10'}];
+ function draw(){const q=$('#city').value.toLowerCase(),sv=$('#svc').value;
+  const list=stores.filter(s=>(!q||s.c.toLowerCase().includes(q))&&(!sv||s.s.includes(sv)));
+  $('#stores').innerHTML=list.length?list.map(s=>`<article class="card"><div class="pad"><h3>${s.n}</h3>
+   <p class="mut">${s.a}, ${s.c}<br>${s.h}</p><p>${s.s.map(x=>`<span class="badge">${x}</span>`).join(' ')}</p>
+   <button class="btn ghost" onclick="document.getElementById('bookstore').value='${s.n}';document.getElementById('bookform').scrollIntoView({behavior:'smooth'});toast('Store selected for booking')">Book here</button></div></article>`).join('')
+   :'<p>No stores match — try another city.</p>'}
+ $('#bookstore').innerHTML=stores.map(s=>`<option>${s.n}</option>`).join('');
+ $$('.filters input,.filters select').forEach(e=>e.addEventListener('input',draw));draw();
+ window.care=t=>{let c=store.get('care',[]);c.push({type:t,at:Date.now()});store.set('care',c);toast(t+' booked — bring your pair to any store within 14 days')};
+ $('#bookform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  if(!f.get('date')||!f.get('name').trim()){toast('Add your name and a date');return}
+  const b={store:f.get('store'),date:f.get('date'),time:f.get('time'),name:f.get('name')};
+  let all=store.get('bookings',[]);all.push(b);store.set('bookings',all);
+  $('#bookout').innerHTML=`<p><span class="badge">Booked</span> Gait analysis at ${b.store} on ${b.date} at ${b.time}. Bring your current running shoes.</p>`;
+  toast('Gait analysis booked')};
+})</script></body></html>

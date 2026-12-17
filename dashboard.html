@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Account — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap"><div id="dash"></div></main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const u=user();
+ if(!u){$('#dash').innerHTML=`<div style="max-width:560px;margin:40px auto;text-align:center"><h1 style="font-size:44px">Your StrideLab account</h1>
+ <p class="mut">Track orders, manage draw entries, wishlist and StridePoints in one place.</p>
+ <p><a class="btn volt" href="login.html">Sign in</a> <a class="btn ghost" href="signup.html">Create account</a></p></div>`;return}
+ const orders=store.get('orders',[]),points=store.get('points',0),w=wish(),raffle=store.get('raffle',[]),
+ bookings=store.get('bookings',[]),alerts=store.get('alerts',[]),care=store.get('care',[]);
+ const tier=points>=1000?'Elite':points>=400?'Pro':'Member';
+ $('#dash').innerHTML=`<p class="kick">${tier} member</p><h1 style="font-size:48px">Hi, ${u.name.split(' ')[0]}</h1>
+ <div class="stats"><div class="stat"><b>${points}</b><br><span class="mut">StridePoints (${money(Math.floor(points/100)*5)} in rewards)</span></div>
+ <div class="stat"><b>${orders.length}</b><br><span class="mut">Orders</span></div>
+ <div class="stat"><b>UK ${store.get('mysize',u.size||'—')}</b><br><span class="mut">Saved shoe size</span></div>
+ <div class="stat"><b>${raffle.length}</b><br><span class="mut">Active draw entries</span></div></div>
+ <p style="margin-top:18px"><a class="btn volt" href="shop.html">Shop new arrivals</a>
+ <button class="btn ghost" id="redeem">Redeem 100 points = $5 code</button>
+ <button class="btn ghost" id="logout">Sign out</button></p><div id="redeemout"></div>
+ <h2>My orders</h2>${orders.length?orders.map(o=>`<div class="card" style="margin-bottom:12px"><div class="pad">
+  <b>${o.id}</b> · <span class="badge">${o.status}</span> · ${new Date(o.at).toLocaleDateString()} · <b>${money(o.total)}</b>
+  <p class="mut">${o.items.map(i=>{const p=PRODUCTS.find(x=>x.id==i.id);return p.name+' UK '+i.size+' ('+i.color+') × '+i.qty}).join('<br>')}</p>
+  <button class="btn ghost" onclick="track('${o.id}')">Track order</button>
+  <button class="btn ghost" onclick="reorder('${o.id}')">Buy again</button>
+  <button class="btn ghost" onclick="ret('${o.id}')">Start 60-day return</button></div></div>`).join('')
+  :'<p class="mut">No orders yet — your first pair is waiting.</p>'}
+ <h2>Wishlist</h2><div class="grid">${w.length?w.map(id=>card(PRODUCTS.find(p=>p.id==id))).join(''):'<p class="mut">Nothing saved yet.</p>'}</div>
+ <h2>Draw entries, bookings & alerts</h2>
+ <p class="mut">${raffle.map(r=>'Draw: '+r.id+' UK '+r.size).concat(bookings.map(b=>'Gait analysis: '+b.store+' '+b.date+' '+b.time)).concat(alerts.map(a=>'Back-in-stock alert: '+a.id+' UK '+a.size)).concat(care.map(c=>'Care: '+c.type)).join('<br>')||'Nothing scheduled yet.'}</p>`;
+ $('#logout').onclick=()=>{localStorage.removeItem('sl_session');toast('Signed out');setTimeout(()=>location.reload(),600)};
+ $('#redeem').onclick=()=>{let p=store.get('points',0);if(p<100){toast('You need 100 points to redeem');return}
+  store.set('points',p-100);$('#redeemout').innerHTML='<p><span class="badge">Code: RUN20</span> 20% off applied at checkout with this code.</p>';toast('Reward code unlocked: RUN20')};
+ window.track=id=>toast(id+': packed and with the courier — arriving in 2 days');
+ window.reorder=id=>{const o=orders.find(x=>x.id==id);o.items.forEach(i=>addToCart(i.id,i.size,i.color,i.qty))};
+ window.ret=id=>toast('Return label emailed for '+id+' — refund within 5 days of arrival');
+})</script></body></html>

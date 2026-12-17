@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Sneakers — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="kick">New season · Velocity collection</p>
+<h1>Find your size. <span style="background:var(--volt);padding:0 10px">Own the run.</span></h1>
+<p class="mut" style="font-size:19px">Every StrideLab shoe is sold size-first: filter by your exact UK size, read the honest fit note, and run in them for 60 days. Not right? Free return, full refund.</p>
+<p><a class="btn volt" href="shop.html">Shop all 24 styles</a> <a class="btn ghost" href="fit.html">Find my fit</a></p>
+<div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b>4.8★</b><br><span class="mut">38,000+ verified reviews</span></div>
+<div class="stat"><b>60 days</b><br><span class="mut">trial runs, free returns</span></div></div></div>
+<img src="images/1456706.jpg" alt="StrideLab Velocity Flux racers"></section>
+<h2>Shop by category</h2><div class="grid">
+<a class="card" href="shop.html?cat=Running"><img class="ph" src="images/2402777.jpg" alt="Marathon runners"><div class="pad"><h3>Running</h3><p class="mut">Daily trainers to carbon racers</p></div></a>
+<a class="card" href="shop.html?cat=Court"><img class="ph" src="images/2385477.jpg" alt="Court high-tops"><div class="pad"><h3>Court</h3><p class="mut">Heritage icons & hardwood performance</p></div></a>
+<a class="card" href="shop.html?cat=Trail"><img class="ph" src="images/1478443.jpg" alt="Trail shoes outdoors"><div class="pad"><h3>Trail</h3><p class="mut">Grip for mud, rock and rain</p></div></a>
+<a class="card" href="shop.html?cat=Lifestyle"><img class="ph" src="images/2529148.jpg" alt="Retro lifestyle sneakers"><div class="pad"><h3>Lifestyle</h3><p class="mut">Retro runners & everyday lows</p></div></a></div>
+<h2>Bestsellers</h2><div class="grid" id="best"></div>
+<section class="grid2" style="margin-top:44px;align-items:center"><img src="images/3763879.jpg" alt="Athlete clearing hurdles" style="border-radius:20px;height:420px;width:100%;object-fit:cover">
+<div><p class="kick">The StrideLab promise</p><h2 style="margin-top:6px">Run in them. Really run.</h2>
+<p class="mut">Most stores let you try shoes on carpet. We give you 60 days on roads, trails and courts. If the fit, cushioning or ride isn't right, send them back worn — we refund in full and donate returned pairs to youth athletics programmes.</p>
+<ul><li>Free express shipping over $75, arrives in 2–3 days</li><li>Size exchanges ship before you return the first pair</li><li>StridePoints: earn 1 point per $1, 100 points = $5 off</li></ul>
+<a class="btn" href="stores.html">Returns & care</a></div></section>
+<h2>What runners say</h2><div class="grid3">
+<div class="card"><div class="pad"><p>★★★★★</p><p>"The fit note said go up half — spot on. PB'd my half marathon in the Velocity Flux."</p><p class="mut">— Maya R., verified buyer, UK 8.5</p></div></div>
+<div class="card"><div class="pad"><p>★★★★★</p><p>"Filtered by my size first and everything shown was actually in stock. Why doesn't every store do this?"</p><p class="mut">— Daniel K., verified buyer, UK 11</p></div></div>
+<div class="card"><div class="pad"><p>★★★★★</p><p>"Ran 40km in the TrailForge, decided I needed the wide fit, exchanged free. Zero fuss."</p><p class="mut">— Sofia L., verified buyer, UK 7</p></div></div></div>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>document.addEventListener('DOMContentLoaded',()=>{$('#best').innerHTML=PRODUCTS.filter(p=>p.badge=='Bestseller'||p.rating>=4.9).slice(0,4).map(card).join('')})</script></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap"><div style="max-width:480px;margin:30px auto"><p class="kick">StrideLab account</p><h1 style="font-size:44px">Join StrideLab</h1><form class="card" id="f"><div class="pad">
+<label>Full name</label><input name="name" required>
+<label>Email</label><input name="email" type="email" required>
+<label>Password (8+ characters)</label><input name="pw" type="password" required minlength="8">
+<label>Your usual UK shoe size</label><select name="size"><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+<p><button class="btn volt" style="width:100%">Create account</button></p>
+<p class="mut">Already a member? <a href="login.html" style="text-decoration:underline">Sign in</a></p></div></form></div></main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{$('#f').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+ const email=f.get('email').trim().toLowerCase();let users=store.get('users',[]);
+ if(users.find(u=>u.email==email)){toast('An account with this email already exists — sign in');return}
+ const salt=Math.random().toString(36).slice(2);const h=await hash(f.get('pw'),salt);
+ const u={name:f.get('name').trim(),email,size:f.get('size'),salt,hash:h};users.push(u);store.set('users',users);
+ store.set('session',{name:u.name,email,size:u.size});store.set('points',store.get('points',0)+100);
+ toast('Welcome to StrideLab — 100 bonus StridePoints added');setTimeout(()=>location.href='dashboard.html',800)}})</script></body></html>

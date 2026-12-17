@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap">
+<p class="kick">Size-first shopping</p><h1 style="font-size:52px">Shop sneakers</h1>
+<p class="mut">Pick your size first — we only show shoes actually in stock in that size.</p>
+<div class="filters">
+<input id="q" placeholder="Search name or keyword…" style="flex:1;min-width:200px">
+<select id="fsize"><option value="">My UK size (any)</option></select>
+<select id="fcat"><option value="">All categories</option><option>Running</option><option>Court</option><option>Trail</option><option>Lifestyle</option><option>Training</option></select>
+<select id="fgen"><option value="">Everyone</option><option>Men</option><option>Women</option><option>Unisex</option><option>Kids</option></select>
+<select id="fprice"><option value="999">Any price</option><option value="80">Under $80</option><option value="120">Under $120</option><option value="160">Under $160</option><option value="200">Under $200</option></select>
+<select id="fsort"><option value="pop">Most reviewed</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rate">Top rated</option></select>
+</div><p class="mut" id="count"></p><div class="grid" id="grid"></div>
+<div id="comparebox"></div>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const qs=new URLSearchParams(location.search); if(qs.get('cat'))$('#fcat').value=qs.get('cat');
+ const sizes=[...new Set(PRODUCTS.flatMap(p=>p.sizes))].sort((a,b)=>a-b);
+ $('#fsize').innerHTML='<option value="">My UK size (any)</option>'+sizes.map(s=>`<option>${s}</option>`).join('');
+ function render(){let list=PRODUCTS.filter(p=>{
+   const q=$('#q').value.toLowerCase(),sz=$('#fsize').value;
+   return (!q||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(q))
+   &&(!sz||(p.stock[sz]>0))&&(!$('#fcat').value||p.cat==$('#fcat').value)
+   &&(!$('#fgen').value||p.gen==$('#fgen').value)&&p.price<=$('#fprice').value});
+  const s=$('#fsort').value;list.sort((a,b)=>s=='lo'?a.price-b.price:s=='hi'?b.price-a.price:s=='rate'?b.rating-a.rating:b.reviews-a.reviews);
+  $('#count').textContent=list.length+' styles'+($('#fsize').value?' in stock in UK '+$('#fsize').value:'');
+  $('#grid').innerHTML=list.length?list.map(card).join(''):'<p>No shoes match — try clearing a filter or another size.</p>';
+  const c=compare().map(id=>PRODUCTS.find(p=>p.id==id)).filter(Boolean);
+  $('#comparebox').innerHTML=c.length?`<h2>Compare (${c.length}/3)</h2><div style="overflow:auto"><table><tr><th></th>${c.map(p=>`<th>${p.name}</th>`).join('')}</tr>
+  ${[['Price',p=>money(p.price)],['Category',p=>p.gen+' '+p.cat],['Rating',p=>'★ '+p.rating+' ('+p.reviews.toLocaleString()+')'],['Weight',p=>p.weight+'g'],['Heel drop',p=>p.drop+'mm'],['Upper',p=>p.material],['Fit note',p=>p.fit]].map(r=>`<tr><td><b>${r[0]}</b></td>${c.map(p=>`<td>${r[1](p)}</td>`).join('')}</tr>`).join('')}
+  <tr><td></td>${c.map(p=>`<td><a class="btn volt" href="product.html?id=${p.id}">Choose size</a> <button class="iconbtn" onclick="toggleCompare('${p.id}');location.reload()">Remove</button></td>`).join('')}</tr></table></div>`:'';
+ }
+ $$('.filters input,.filters select').forEach(e=>e.addEventListener('input',render));render();
+})</script></body></html>

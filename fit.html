@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fit Finder — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap">
+<p class="kick">Fit Finder</p><h1 style="font-size:52px">Your perfect size, in 30 seconds</h1>
+<div class="grid2"><div class="card"><div class="pad"><h3>1 · Measure your foot</h3>
+<p class="mut">Stand on paper in the evening, mark heel to longest toe, measure in cm.</p>
+<label>Foot length (cm)</label><input id="cm" type="number" step="0.1" min="20" max="32" placeholder="e.g. 27.1">
+<label>Foot width</label><select id="width"><option>Standard</option><option>Narrow</option><option>Wide</option></select>
+<label>Main use</label><select id="use"><option>Running</option><option>Court</option><option>Trail</option><option>Lifestyle</option><option>Training</option></select>
+<p><button class="btn volt" id="calc">Calculate my size</button></p><div id="fitout"></div></div></div>
+<div class="card"><div class="pad"><h3>2 · Fit quiz</h3>
+<label>How do your current shoes feel?</label><select id="q1"><option value="0">Perfect</option><option value="1">Tight in the toes</option><option value="-1">Loose / heel slips</option></select>
+<label>Your arch</label><select id="q2"><option>Neutral</option><option>Flat — I overpronate</option><option>High arch</option></select>
+<label>Weekly distance</label><select id="q3"><option>Under 20 km</option><option>20–50 km</option><option>50 km+</option></select>
+<p><button class="btn" id="quiz">Get my recommendation</button></p><div id="quizout"></div></div></div></div>
+<h2>Size conversion chart</h2><div style="overflow:auto"><table>
+<tr><th>UK</th><th>US Men</th><th>US Women</th><th>EU</th><th>Foot length</th></tr>
+<tr><td>6</td><td>7</td><td>8</td><td>39</td><td>24.5 cm</td></tr><tr><td>7</td><td>8</td><td>9</td><td>40.5</td><td>25.4 cm</td></tr>
+<tr><td>8</td><td>9</td><td>10</td><td>42</td><td>26.0 cm</td></tr><tr><td>9</td><td>10</td><td>11</td><td>43</td><td>27.1 cm</td></tr>
+<tr><td>10</td><td>11</td><td>12</td><td>44.5</td><td>28.0 cm</td></tr><tr><td>11</td><td>12</td><td>13</td><td>46</td><td>28.8 cm</td></tr>
+<tr><td>12</td><td>13</td><td>14</td><td>47.5</td><td>29.6 cm</td></tr></table></div>
+<p class="mut">Between sizes? For running and trail, go up half a size — feet swell up to 5% on long efforts. For court and lifestyle, stay true to size.</p>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ $('#calc').onclick=()=>{const cm=parseFloat($('#cm').value);
+  if(!cm||cm<20||cm>32){toast('Enter a foot length between 20 and 32 cm');return}
+  const table=[[24.5,6],[25.0,6.5],[25.4,7],[25.7,7.5],[26.0,8],[26.5,8.5],[27.1,9],[27.5,9.5],[28.0,10],[28.4,10.5],[28.8,11],[29.6,12]];
+  let uk=table.find(t=>cm<=t[0]+0.2)?.[1]||12;
+  if($('#width').value=='Wide'&&($('#use').value=='Running'||$('#use').value=='Trail'))uk=Math.min(12,uk+0.5);
+  store.set('mysize',uk);
+  $('#fitout').innerHTML=`<div class="stat" style="margin-top:14px"><b>UK ${uk}</b> is your StrideLab size<p class="mut">Saved to your profile. ${$('#width').value=='Wide'?'Look for our wide-fit styles or go up half in snug racers.':''}</p>
+  <a class="btn volt" href="shop.html?cat=${$('#use').value}">Shop ${$('#use').value} in UK ${uk}</a></div>`;toast('Your size: UK '+uk)};
+ $('#quiz').onclick=()=>{const rec=$('#q2').value.includes('Flat')?'CloudStride 2 (stable daily trainer)':$('#q3').value=='50 km+'?'Velocity Flux (carbon racer)':'Urban Runner Knit (all-day comfort)';
+  const adj=$('#q1').value=='1'?'Go up half a size from your current pair.':$('#q1').value=='-1'?'Go down half a size, or try a narrow fit.':'Stay with your usual size.';
+  $('#quizout').innerHTML=`<div class="stat" style="margin-top:14px"><b>We recommend: ${rec}</b><p class="mut">${adj} Remember the 60-day trial — run in them, return if wrong.</p>
+  <a class="btn volt" href="shop.html">Browse matching styles</a></div>`};
+})</script></body></html>

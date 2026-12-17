@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drops — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap">
+<p class="kick">Limited releases</p><h1 style="font-size:52px">Upcoming drops</h1>
+<p class="mut">Enter the draw for limited colourways. One entry per account; winners get a 24-hour purchase window.</p>
+<div class="grid3" id="drops"></div>
+<h2>How the draw works</h2><div class="grid3">
+<div class="card"><div class="pad"><h3>1 · Enter</h3><p class="mut">Pick your size and enter before the countdown ends. Entry is free, no card needed.</p></div></div>
+<div class="card"><div class="pad"><h3>2 · Draw</h3><p class="mut">Winners are drawn at random within 2 hours of close and notified by email and in their dashboard.</p></div></div>
+<div class="card"><div class="pad"><h3>3 · Buy</h3><p class="mut">Winners have 24 hours to complete checkout in their reserved size before it returns to the pool.</p></div></div></div>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const drops=[{id:'apex-flight',name:'Apex Flight "Gold Standard"',img:'images/2385477.jpg',price:184,days:2},
+ {id:'marathon-elite',name:'Marathon Elite "Sunrise"',img:'images/2529147.jpg',price:239,days:5},
+ {id:'track-spike-elite',name:'Track Spike Elite "Volt Storm"',img:'images/3763879.jpg',price:169,days:9}];
+ function draw(){const entered=store.get('raffle',[]);
+  $('#drops').innerHTML=drops.map(d=>{const e=entered.find(x=>x.id==d.id);
+   return `<article class="card"><img class="ph" src="${d.img}" alt="${d.name}"><div class="pad">
+   <span class="badge org">Limited</span><h3>${d.name}</h3><p class="price">${money(d.price)}</p>
+   <p class="mut">Draw closes in <b>${d.days} days</b> · ${(1200+d.days*137).toLocaleString()} entries so far</p>
+   ${e?`<p><span class="badge">Entered · UK ${e.size}</span></p><button class="btn ghost" onclick="withdraw('${d.id}')">Withdraw entry</button>`
+   :`<label>Your UK size</label><select id="sz-${d.id}">${[7,7.5,8,8.5,9,9.5,10,11].map(s=>`<option>${s}</option>`).join('')}</select>
+     <p><button class="btn volt" onclick="enter('${d.id}')">Enter the draw</button></p>`}
+   </div></article>`}).join('')}
+ window.enter=id=>{if(!user()){toast('Sign in to enter the draw');setTimeout(()=>location.href='login.html',700);return}
+  const r=store.get('raffle',[]);r.push({id,size:$('#sz-'+id).value,at:Date.now()});store.set('raffle',r);toast('You are in the draw — good luck!');draw()};
+ window.withdraw=id=>{store.set('raffle',store.get('raffle',[]).filter(x=>x.id!=id));toast('Entry withdrawn');draw()};
+ draw();
+})</script></body></html>

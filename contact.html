@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap">
+<p class="kick">We reply within one business day</p><h1 style="font-size:52px">Talk to the lab</h1>
+<div class="grid2" style="align-items:start"><form class="card" id="cf"><div class="pad">
+<label>Your name</label><input name="name" required>
+<label>Email</label><input name="email" type="email" required>
+<label>Topic</label><select name="topic"><option>Order help</option><option>Size & fit advice</option><option>Returns</option><option>Draws & drops</option><option>Other</option></select>
+<label>Message</label><textarea name="msg" rows="5" required></textarea>
+<p><button class="btn volt">Send message</button></p><div id="cout"></div></div></form>
+<div class="card"><div class="pad"><h3>StrideLab Footwear Co.</h3>
+<p class="mut">418 Meridian Ave, Portland, OR 97209<br>hello@stridelab.example<br>+1 (503) 555-0148<br>Mon–Fri 8am–6pm PT</p>
+<h3>Quick answers</h3><p class="mut">Size help, shipping, returns and draw rules are covered in our <a href="faq.html" style="text-decoration:underline">FAQ</a> and <a href="fit.html" style="text-decoration:underline">Fit Finder</a>.</p></div></div></div>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>document.addEventListener('DOMContentLoaded',()=>{$('#cf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ let m=store.get('messages',[]);m.push({name:f.get('name'),topic:f.get('topic'),at:Date.now()});store.set('messages',m);
+ $('#cout').innerHTML='<p><span class="badge">Sent</span> Thanks '+f.get('name').split(' ')[0]+' — ticket SL-'+Math.floor(1000+Math.random()*9000)+' created. We reply within one business day.</p>';
+ toast('Message sent');e.target.reset()}})</script></body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bag & Checkout — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap">
+<h1 style="font-size:48px">Your bag</h1><div class="grid2" style="align-items:start">
+<div id="items"></div>
+<form class="card" id="co"><div class="pad"><h3>Checkout</h3>
+<div id="summary"></div>
+<label>Promo code</label><div style="display:flex;gap:8px"><input id="promo" placeholder="STRIDE10"><button type="button" class="btn ghost" id="apply">Apply</button></div>
+<label>Full name</label><input name="name" required>
+<label>Email</label><input name="email" type="email" required>
+<label>Address</label><input name="addr" required placeholder="Street, city, postcode">
+<label>Delivery</label><select name="ship"><option value="0">Express 2–3 days (free over $75, else $6.95)</option><option value="12">Overnight — $12.00</option></select>
+<label>Payment</label><select name="pay"><option>Card</option><option>PayPal</option><option>Apple Pay</option><option>Cash on delivery</option></select>
+<p><button class="btn volt" style="width:100%">Place order</button></p>
+<p class="mut" style="font-size:13px">60-day trial runs and free returns on every pair.</p></div></form></div>
+<div id="done"></div>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ let discount=0;
+ function totals(){const c=cart();const sub=c.reduce((a,i)=>a+PRODUCTS.find(p=>p.id==i.id).price*i.qty,0);
+  const shipSel=+document.querySelector('[name=ship]').value;
+  const ship=c.length?(shipSel||(sub-discount>=75?0:6.95)):0;
+  return{sub,ship,total:Math.max(0,sub-discount+ship)}}
+ function draw(){const c=cart();
+  $('#items').innerHTML=c.length?c.map((i,x)=>{const p=PRODUCTS.find(q=>q.id==i.id);return `<div class="card" style="margin-bottom:12px"><div class="pad" style="display:flex;gap:14px">
+   <img src="${p.img}" style="width:96px;height:96px;object-fit:cover;border-radius:12px">
+   <div style="flex:1"><b>${p.name}</b><br><span class="mut">UK ${i.size} · ${i.color}</span><br>
+   <button class="iconbtn" onclick="qty(${x},-1)">−</button> ${i.qty} <button class="iconbtn" onclick="qty(${x},1)">+</button>
+   <button class="iconbtn" onclick="rm(${x})">Remove</button></div><b>${money(p.price*i.qty)}</b></div></div>`}).join('')
+   :'<div class="card"><div class="pad"><h3>Your bag is empty</h3><p class="mut">Find your size and your next favourite pair.</p><a class="btn volt" href="shop.html">Shop sneakers</a></div></div>';
+  const t=totals();const pct=Math.min(100,(t.sub-discount)/75*100);
+  $('#summary').innerHTML=`<p>Free express shipping progress</p><div class="bar"><i style="width:${pct}%"></i></div>
+  <p class="mut">${t.sub-discount>=75?'You unlocked free express shipping':money(75-(t.sub-discount))+' away from free express shipping'}</p>
+  <table><tr><td>Subtotal</td><td>${money(t.sub)}</td></tr>
+  ${discount?`<tr><td>Promo</td><td>−${money(discount)}</td></tr>`:''}
+  <tr><td>Shipping</td><td>${t.ship?money(t.ship):'Free'}</td></tr>
+  <tr><td><b>Total</b></td><td><b>${money(t.total)}</b></td></tr></table>`}
+ window.qty=(x,d)=>{const c=cart();c[x].qty+=d;if(c[x].qty<1)c.splice(x,1);saveCart(c);draw()};
+ window.rm=x=>{const c=cart();c.splice(x,1);saveCart(c);toast('Removed from bag');draw()};
+ $('#apply').onclick=()=>{const code=$('#promo').value.trim().toUpperCase();const t=totals();
+  if(code=='STRIDE10'){discount=t.sub*0.10;toast('STRIDE10 applied — 10% off')}
+  else if(code=='RUN20'){discount=t.sub*0.20;toast('RUN20 applied — 20% off')}
+  else{discount=0;toast('That code is not valid')}draw()};
+ document.querySelector('[name=ship]').onchange=draw;
+ const u=user();if(u){document.querySelector('[name=name]').value=u.name;document.querySelector('[name=email]').value=u.email}
+ $('#co').onsubmit=e=>{e.preventDefault();const c=cart();if(!c.length){toast('Your bag is empty');return}
+  const f=new FormData(e.target);const t=totals();
+  const order={id:'SL-'+Math.floor(100000+Math.random()*900000),items:c,total:t.total,pay:f.get('pay'),addr:f.get('addr'),status:'Confirmed — preparing',at:new Date().toISOString()};
+  let orders=store.get('orders',[]);orders.unshift(order);store.set('orders',orders);
+  store.set('points',(store.get('points',0))+Math.floor(t.total));
+  saveCart([]);discount=0;draw();
+  $('#done').innerHTML=`<div class="card" style="border:2px solid var(--volt)"><div class="pad"><h3>Order ${order.id} confirmed</h3>
+  <p class="mut">Total ${money(order.total)} · ${order.pay} · Delivery to ${order.addr}. Track it any time in your dashboard. You earned ${Math.floor(t.total)} StridePoints.</p>
+  <a class="btn volt" href="dashboard.html">View my orders</a></div></div>`;
+  $('#done').scrollIntoView({behavior:'smooth'});toast('Order confirmed — thank you!')};
+ draw();
+})</script></body></html>

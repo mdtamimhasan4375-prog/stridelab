@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shoe — StrideLab</title><meta name="description" content="StrideLab — performance sneakers with size-first shopping, fit guidance and free returns.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="top">FREE EXPRESS SHIPPING OVER $75 · 60-DAY TRIAL RUNS · CODE STRIDE10 = 10% OFF</div>
+<header><div class="nav"><a class="logo" href="index.html">STRIDE<span>LAB</span></a>
+<nav><a href="shop.html">Shop</a><a href="fit.html">Fit Finder</a><a href="drops.html">Drops</a><a href="stores.html">Stores & Care</a><a href="about.html">About</a></nav>
+<div class="sp"></div><button class="iconbtn themebtn" aria-label="theme">◐</button>
+<a class="iconbtn acct" href="dashboard.html">Sign in</a>
+<a class="iconbtn" href="checkout.html">Bag (<span class="cartn">0</span>)</a></div></header>
+<main class="wrap">
+<div id="pd"></div><h2>You may also like</h2><div class="grid" id="rel"></div>
+<div class="modal" id="sizemodal"><div class="box"><h3>Size chart (UK / US / EU / foot cm)</h3><div id="chart"></div>
+<p class="mut">Measure in the evening, wearing your running socks, heel to longest toe.</p>
+<button class="btn" onclick="document.getElementById('sizemodal').classList.remove('open')">Close</button></div></div>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:#fff">STRIDE<span>LAB</span></div>
+<p style="color:#ccc">Performance sneakers engineered in our lab, tested on real roads. Size-first shopping, honest fit notes and 60-day trial runs on every pair.</p>
+<form id="newsletter"><label style="color:#fff">Get first access to drops</label><div style="display:flex;gap:8px"><input name="email" placeholder="you@email.com"><button class="btn volt">Join</button></div></form></div>
+<div><h3>Shop</h3><a href="shop.html?cat=Running">Running</a><a href="shop.html?cat=Court">Court</a><a href="shop.html?cat=Trail">Trail</a><a href="shop.html?cat=Lifestyle">Lifestyle</a><a href="shop.html?cat=Training">Training</a></div>
+<div><h3>Help</h3><a href="fit.html">Size guide & fit finder</a><a href="faq.html">FAQ</a><a href="stores.html">Stores, care & returns</a><a href="contact.html">Contact us</a></div>
+<div><h3>Company</h3><a href="about.html">About StrideLab</a><a href="drops.html">Upcoming drops</a><a href="dashboard.html">My account</a><a href="faq.html">Shipping & returns</a></div></div>
+<div style="text-align:center;color:#888;padding:16px">© 2026 StrideLab Footwear Co. · 418 Meridian Ave, Portland OR · hello@stridelab.example</div></footer>
+<script src="app.js"></script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const id=new URLSearchParams(location.search).get('id');const p=PRODUCTS.find(x=>x.id==id)||PRODUCTS[0];
+ document.title=p.name+' — StrideLab';let selSize=null,selColor=p.colors[0];
+ const gallery=[p.img,'images/2529148.jpg','images/1598505.jpg','images/1478443.jpg'].filter((v,i,a)=>a.indexOf(v)==i);
+ $('#pd').innerHTML=`<p class="mut"><a href="shop.html">Shop</a> / ${p.cat} / ${p.name}</p>
+ <div class="grid2"><div><img id="mainimg" src="${p.img}" alt="${p.name}" style="height:520px;width:100%;object-fit:cover;border-radius:20px;border:2px solid var(--ink)">
+ <div style="display:flex;gap:10px;margin-top:10px">${gallery.map(g=>`<img src="${g}" style="width:92px;height:72px;object-fit:cover;border-radius:10px;cursor:pointer" onclick="document.getElementById('mainimg').src='${g}'">`).join('')}</div></div>
+ <div>${p.badge?`<span class="badge">${p.badge}</span>`:''}<h1 style="font-size:48px">${p.name}</h1>
+ <p class="mut">${p.gen} · ${p.cat} · ★ ${p.rating} · ${p.reviews.toLocaleString()} reviews</p>
+ <p class="price" style="font-size:30px">${money(p.price)} ${p.old?`<span class="old">${money(p.old)}</span> <span class="badge org">Save ${money(p.old-p.price)}</span>`:''}</p>
+ <p>${p.desc}</p><p><b>Fit:</b> ${p.fit}</p>
+ <label>Colourway: <span id="cname">${selColor}</span></label><div id="swatches"></div>
+ <label>Select UK size <a href="#" id="opensize" style="text-decoration:underline">(size chart)</a></label>
+ <div class="sizes" id="sizes"></div><p class="mut" id="stockmsg">Sold-out sizes stay visible — tap one to set a back-in-stock alert.</p>
+ <label>Quantity</label><select id="qty" style="width:110px"><option>1</option><option>2</option><option>3</option></select>
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn volt" id="add">Add to bag</button>
+ <button class="btn ghost" id="wishb">${wish().includes(p.id)?'♥ Wishlisted':'♡ Wishlist'}</button>
+ <button class="btn ghost" onclick="toggleCompare('${p.id}')">Compare</button></p>
+ <div class="card"><div class="pad"><b>Specs</b><table>
+ <tr><td>Weight</td><td>${p.weight}g (UK 9)</td></tr><tr><td>Heel-to-toe drop</td><td>${p.drop}mm</td></tr>
+ <tr><td>Upper</td><td>${p.material}</td></tr><tr><td>Delivery</td><td>Free express over $75 · 2–3 days</td></tr>
+ <tr><td>Trial</td><td>60-day trial runs, free returns</td></tr></table></div></div></div></div>`;
+ const sw=$('#swatches');const cols={'Volt Rush':'#c8f31d','Core Black':'#141414','Arctic White':'#f5f5f5','Crimson':'#c8102e','Triple White':'#fff','Navy':'#1b2a4a','White/Red':'#eee','Black/Gold':'#222','Stone':'#b8ab94','Forest':'#2e5b3e','Ember':'#e25822','Black/Silver':'#333','Lilac':'#c3a6d9','Sand':'#d9c39a','White':'#fff','Olive':'#6b7248','Grey/Volt':'#9aa0a3','Cream/Orange':'#f3e5cf','Pink Flash':'#ff5fa2','Black/White':'#222','Gum':'#b07a45','Coral':'#ff7f6b','Black/Gum':'#1a1a1a','White/Teal':'#e8f4f2','Charcoal':'#3a3a3a','White/Gold':'#f7f2e2','Earth':'#7a5c3e','Slate':'#5b6670','White/Grey':'#ececec','Pastel':'#f2d7e0','White/Volt':'#eef7d0','Black/Red':'#201516','Blush':'#f0c8c8','Black':'#111','Sky':'#8ec9e8','Red/Black':'#a31621','Camo':'#5a6148','Sunset':'#ff9a5c','Ocean':'#2e7fb8','White/Teal ':'#e8f4f2'};
+ function drawSw(){sw.innerHTML=p.colors.map(c=>`<span class="sw ${c==selColor?'sel':''}" title="${c}" style="background:${cols[c]||'#ccc'}" data-c="${c}"></span>`).join('');
+  $$('#swatches .sw').forEach(s=>s.onclick=()=>{selColor=s.dataset.c;$('#cname').textContent=selColor;drawSw()})}
+ drawSw();
+ const sz=$('#sizes');
+ function drawSizes(){sz.innerHTML=p.sizes.map(s=>{const st=p.stock[s];return `<button class="size ${selSize==s?'sel':''} ${st==0?'out':''}" data-s="${s}">${s}</button>`}).join('');
+  $$('#sizes .size').forEach(b=>b.onclick=()=>{const s=b.dataset.s;
+   if(p.stock[s]==0){let a=store.get('alerts',[]);a.push({id:p.id,size:s,at:Date.now()});store.set('alerts',a);
+     $('#stockmsg').textContent='Back-in-stock alert set for UK '+s+' — we will email you the moment it lands.';toast('Alert set for UK '+s);return}
+   selSize=s;drawSizes();$('#stockmsg').textContent=p.stock[s]<=2?('Only '+p.stock[s]+' left in UK '+s+' — order soon.'):'In stock in UK '+s+', ships today before 4pm.'})}
+ drawSizes();
+ $('#add').onclick=()=>{if(!selSize){toast('Choose your UK size first');sz.scrollIntoView({behavior:'smooth'});return}
+   addToCart(p.id,selSize,selColor,+$('#qty').value)};
+ $('#wishb').onclick=e=>{toggleWish(p.id);e.target.textContent=wish().includes(p.id)?'♥ Wishlisted':'♡ Wishlist'};
+ $('#opensize').onclick=e=>{e.preventDefault();$('#sizemodal').classList.add('open')};
+ const rows=[[6,7,39,24.5],[7,8,40.5,25.4],[8,9,42,26.0],[9,10,43,27.1],[10,11,44.5,28.0],[11,12,46,28.8],[12,13,47.5,29.6]];
+ $('#chart').innerHTML='<table><tr><th>UK</th><th>US</th><th>EU</th><th>Foot (cm)</th></tr>'+rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</table>';
+ $('#rel').innerHTML=PRODUCTS.filter(x=>x.cat==p.cat&&x.id!=p.id).concat(PRODUCTS.filter(x=>x.cat!=p.cat)).slice(0,4).map(card).join('');
+})</script></body></html>
